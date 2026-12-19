@@ -4,12 +4,22 @@ import XCTest
 
 final class EvervaultDecryptTest: XCTestCase {
     
-    let appId = ProcessInfo.processInfo.environment["VITE_EV_APP_UUID"]!
-    let apiKey = ProcessInfo.processInfo.environment["VITE_EV_API_KEY"]!
-    let evervault: Evervault = Evervault(
-        teamId: ProcessInfo.processInfo.environment["VITE_EV_TEAM_UUID"]!,
-        appId: ProcessInfo.processInfo.environment["VITE_EV_APP_UUID"]!
-    )
+    // These tests call the Evervault API, so they need an app's credentials. Without them, they are skipped.
+    var appId: String!
+    var apiKey: String!
+    var evervault: Evervault!
+
+    override func setUpWithError() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let teamId = environment["VITE_EV_TEAM_UUID"],
+              let appId = environment["VITE_EV_APP_UUID"],
+              let apiKey = environment["VITE_EV_API_KEY"] else {
+            throw XCTSkip("Set VITE_EV_TEAM_UUID, VITE_EV_APP_UUID and VITE_EV_API_KEY to run the decrypt tests")
+        }
+        self.appId = appId
+        self.apiKey = apiKey
+        self.evervault = Evervault(teamId: teamId, appId: appId)
+    }
     
     func testDecryptThrowsErrorForUnsupportedEncryptedType() async throws {
         let encryptedNumber = 123

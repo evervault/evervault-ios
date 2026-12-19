@@ -25,12 +25,12 @@ public final class DataHandlerContextMock: EvervaultCore.DataHandlerContext, Moc
     DataHandlerContextMock.mockingbirdContext.sourceLocation = sourceLocation
   }
 
-  // MARK: Mocked `encrypt`(`data`: Any)
-  public func `encrypt`(`data`: Any) throws -> Any {
-    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encrypt`(`data`: Any) throws -> Any", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`data`)], returnType: Swift.ObjectIdentifier((Any).self))) {
+  // MARK: Mocked `encrypt`(`data`: Any, `role`: String?)
+  public func `encrypt`(`data`: Any, `role`: String?) throws -> Any {
+    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encrypt`(`data`: Any, `role`: String?) throws -> Any", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`data`), Mockingbird.ArgumentMatcher(`role`)], returnType: Swift.ObjectIdentifier((Any).self))) {
       self.mockingbirdContext.recordInvocation($0)
       let mkbImpl = self.mockingbirdContext.stubbing.implementation(for: $0)
-      if let mkbImpl = mkbImpl as? (Any) throws -> Any { return try mkbImpl(`data`) }
+      if let mkbImpl = mkbImpl as? (Any, String?) throws -> Any { return try mkbImpl(`data`, `role`) }
       if let mkbImpl = mkbImpl as? () throws -> Any { return try mkbImpl() }
       for mkbTargetBox in self.mockingbirdContext.proxy.targets(for: $0) {
         switch mkbTargetBox.target {
@@ -38,7 +38,7 @@ public final class DataHandlerContextMock: EvervaultCore.DataHandlerContext, Moc
           break
         case .object(let mkbObject):
           guard var mkbObject = mkbObject as? MockingbirdSupertype else { break }
-          let mkbValue: Any = try mkbObject.`encrypt`(data: `data`)
+          let mkbValue: Any = try mkbObject.`encrypt`(data: `data`, role: `role`)
           self.mockingbirdContext.proxy.updateTarget(&mkbObject, in: mkbTargetBox)
           return mkbValue
         }
@@ -48,8 +48,8 @@ public final class DataHandlerContextMock: EvervaultCore.DataHandlerContext, Moc
     }
   }
 
-  public func `encrypt`(`data`: @autoclosure () -> Any) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Any) throws -> Any, Any> {
-    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Any) throws -> Any, Any>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encrypt`(`data`: Any) throws -> Any", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`data`)], returnType: Swift.ObjectIdentifier((Any).self)))
+  public func `encrypt`(`data`: @autoclosure () -> Any, `role`: @autoclosure () -> String?) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Any, String?) throws -> Any, Any> {
+    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Any, String?) throws -> Any, Any>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encrypt`(`data`: Any, `role`: String?) throws -> Any", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`data`), Mockingbird.resolve(`role`)], returnType: Swift.ObjectIdentifier((Any).self)))
   }
 }
 
@@ -69,12 +69,12 @@ public final class EncryptionServiceMock: EvervaultCore.EncryptionService, Mocki
     EncryptionServiceMock.mockingbirdContext.sourceLocation = sourceLocation
   }
 
-  // MARK: Mocked `encryptData`(`data`: Data)
-  public func `encryptData`(`data`: Data) throws -> Data {
-    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encryptData`(`data`: Data) throws -> Data", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`data`)], returnType: Swift.ObjectIdentifier((Data).self))) {
+  // MARK: Mocked `encryptData`(`data`: Data, `role`: String?)
+  public func `encryptData`(`data`: Data, `role`: String?) throws -> Data {
+    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encryptData`(`data`: Data, `role`: String?) throws -> Data", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`data`), Mockingbird.ArgumentMatcher(`role`)], returnType: Swift.ObjectIdentifier((Data).self))) {
       self.mockingbirdContext.recordInvocation($0)
       let mkbImpl = self.mockingbirdContext.stubbing.implementation(for: $0)
-      if let mkbImpl = mkbImpl as? (Data) throws -> Data { return try mkbImpl(`data`) }
+      if let mkbImpl = mkbImpl as? (Data, String?) throws -> Data { return try mkbImpl(`data`, `role`) }
       if let mkbImpl = mkbImpl as? () throws -> Data { return try mkbImpl() }
       for mkbTargetBox in self.mockingbirdContext.proxy.targets(for: $0) {
         switch mkbTargetBox.target {
@@ -82,7 +82,7 @@ public final class EncryptionServiceMock: EvervaultCore.EncryptionService, Mocki
           break
         case .object(let mkbObject):
           guard var mkbObject = mkbObject as? MockingbirdSupertype else { break }
-          let mkbValue: Data = try mkbObject.`encryptData`(data: `data`)
+          let mkbValue: Data = try mkbObject.`encryptData`(data: `data`, role: `role`)
           self.mockingbirdContext.proxy.updateTarget(&mkbObject, in: mkbTargetBox)
           return mkbValue
         }
@@ -92,16 +92,16 @@ public final class EncryptionServiceMock: EvervaultCore.EncryptionService, Mocki
     }
   }
 
-  public func `encryptData`(`data`: @autoclosure () -> Data) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Data) throws -> Data, Data> {
-    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Data) throws -> Data, Data>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encryptData`(`data`: Data) throws -> Data", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`data`)], returnType: Swift.ObjectIdentifier((Data).self)))
+  public func `encryptData`(`data`: @autoclosure () -> Data, `role`: @autoclosure () -> String?) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Data, String?) throws -> Data, Data> {
+    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (Data, String?) throws -> Data, Data>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encryptData`(`data`: Data, `role`: String?) throws -> Data", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`data`), Mockingbird.resolve(`role`)], returnType: Swift.ObjectIdentifier((Data).self)))
   }
 
-  // MARK: Mocked `encryptString`(`string`: String, `dataType`: EvervaultCore.DataType)
-  public func `encryptString`(`string`: String, `dataType`: EvervaultCore.DataType) throws -> String {
-    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encryptString`(`string`: String, `dataType`: EvervaultCore.DataType) throws -> String", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`string`), Mockingbird.ArgumentMatcher(`dataType`)], returnType: Swift.ObjectIdentifier((String).self))) {
+  // MARK: Mocked `encryptString`(`string`: String, `role`: String?, `dataType`: EvervaultCore.DataType)
+  public func `encryptString`(`string`: String, `role`: String?, `dataType`: EvervaultCore.DataType) throws -> String {
+    return try self.mockingbirdContext.mocking.didInvoke(Mockingbird.SwiftInvocation(selectorName: "`encryptString`(`string`: String, `role`: String?, `dataType`: EvervaultCore.DataType) throws -> String", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.ArgumentMatcher(`string`), Mockingbird.ArgumentMatcher(`role`), Mockingbird.ArgumentMatcher(`dataType`)], returnType: Swift.ObjectIdentifier((String).self))) {
       self.mockingbirdContext.recordInvocation($0)
       let mkbImpl = self.mockingbirdContext.stubbing.implementation(for: $0)
-      if let mkbImpl = mkbImpl as? (String, EvervaultCore.DataType) throws -> String { return try mkbImpl(`string`, `dataType`) }
+      if let mkbImpl = mkbImpl as? (String, String?, EvervaultCore.DataType) throws -> String { return try mkbImpl(`string`, `role`, `dataType`) }
       if let mkbImpl = mkbImpl as? () throws -> String { return try mkbImpl() }
       for mkbTargetBox in self.mockingbirdContext.proxy.targets(for: $0) {
         switch mkbTargetBox.target {
@@ -109,7 +109,7 @@ public final class EncryptionServiceMock: EvervaultCore.EncryptionService, Mocki
           break
         case .object(let mkbObject):
           guard var mkbObject = mkbObject as? MockingbirdSupertype else { break }
-          let mkbValue: String = try mkbObject.`encryptString`(string: `string`, dataType: `dataType`)
+          let mkbValue: String = try mkbObject.`encryptString`(string: `string`, role: `role`, dataType: `dataType`)
           self.mockingbirdContext.proxy.updateTarget(&mkbObject, in: mkbTargetBox)
           return mkbValue
         }
@@ -119,8 +119,8 @@ public final class EncryptionServiceMock: EvervaultCore.EncryptionService, Mocki
     }
   }
 
-  public func `encryptString`(`string`: @autoclosure () -> String, `dataType`: @autoclosure () -> EvervaultCore.DataType) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (String, EvervaultCore.DataType) throws -> String, String> {
-    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (String, EvervaultCore.DataType) throws -> String, String>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encryptString`(`string`: String, `dataType`: EvervaultCore.DataType) throws -> String", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`string`), Mockingbird.resolve(`dataType`)], returnType: Swift.ObjectIdentifier((String).self)))
+  public func `encryptString`(`string`: @autoclosure () -> String, `role`: @autoclosure () -> String?, `dataType`: @autoclosure () -> EvervaultCore.DataType) -> Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (String, String?, EvervaultCore.DataType) throws -> String, String> {
+    return Mockingbird.Mockable<Mockingbird.ThrowingFunctionDeclaration, (String, String?, EvervaultCore.DataType) throws -> String, String>(context: self.mockingbirdContext, invocation: Mockingbird.SwiftInvocation(selectorName: "`encryptString`(`string`: String, `role`: String?, `dataType`: EvervaultCore.DataType) throws -> String", selectorType: Mockingbird.SelectorType.method, arguments: [Mockingbird.resolve(`string`), Mockingbird.resolve(`role`), Mockingbird.resolve(`dataType`)], returnType: Swift.ObjectIdentifier((String).self)))
   }
 }
 

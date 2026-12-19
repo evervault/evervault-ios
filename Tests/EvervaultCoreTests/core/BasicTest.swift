@@ -6,10 +6,15 @@ final class BasicTest: XCTestCase {
 
     private let encryptedStringRegex = try! NSRegularExpression(pattern: "((ev(:|%3A))(debug(:|%3A))?(([A-z0-9+/=%]+)(:|%3A))?((number|boolean|string)(:|%3A))?(([A-z0-9+/=%]+)(:|%3A)){3}(\\$|%24))|(((eyJ[A-z0-9+=.]+){2})([\\w]{8}(-[\\w]{4}){3}-[\\w]{12}))")
 
+    // These tests load the app's keys from Evervault, so they need an app's IDs. Without them, they are skipped.
     override func setUpWithError() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let teamId = environment["VITE_EV_TEAM_UUID"], let appId = environment["VITE_EV_APP_UUID"] else {
+            throw XCTSkip("Set VITE_EV_TEAM_UUID and VITE_EV_APP_UUID to run the tests that load keys")
+        }
         Evervault.shared.configure(
-            teamId: ProcessInfo.processInfo.environment["VITE_EV_TEAM_UUID"]!,
-            appId: ProcessInfo.processInfo.environment["VITE_EV_APP_UUID"]!,
+            teamId: teamId,
+            appId: appId,
             customConfig: CustomConfig(
                 isDebugMode: true
             )

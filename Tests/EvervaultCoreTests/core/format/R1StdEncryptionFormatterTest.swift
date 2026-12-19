@@ -5,7 +5,8 @@ import XCTest
 class R1StdEncryptionFormatterTest: XCTestCase {
 
     let formatter = R1StdEncryptionFormatter(evVersion: "QkTC", publicKey: Data(base64Encoded: "UEs=".data(using: .utf8)!)!, isDebug: false)
-    let everVaultVersionToUse = Data("QkTC".utf8).base64EncodedString()
+    // The formatter writes the version tag as it is: the backend reads `QkTC`, not its base64 encoding.
+    let everVaultVersionToUse = "QkTC"
 
     func testFormattingEncryptedDataMustReturnDataInCorrectFormat() {
 
