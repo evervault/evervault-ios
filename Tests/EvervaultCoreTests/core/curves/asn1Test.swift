@@ -4,7 +4,7 @@ import XCTest
 
 class asn1Test: XCTestCase {
 
-    let curveValues = curveConstants
+    let curveValues = p256CurveConstants
 
     func testAsn1() {
 

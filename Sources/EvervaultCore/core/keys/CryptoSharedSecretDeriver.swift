@@ -3,35 +3,36 @@ import Foundation
 import CryptoKit
 
 internal struct CryptoSharedSecretDeriver: SharedSecretDeriver {
-    func deriveSharedSecret(cageKey: CageKey) throws -> GeneratedSharedKey {
-        let privateKey = P256.KeyAgreement.PrivateKey()
-        let derivedAesKey = try deriveSharedSecret(ecdh: privateKey, publicKey: cageKey.ecdhP256KeyUncompressed, ephemeralPublicKey: privateKey.publicKey)
-
-        let publicKey = privateKey.publicKey
-        let exportableEcdhPublicKey = publicKey.x963Representation
-        let compressedKey = ecPointCompress(ecdhRawPublicKey: exportableEcdhPublicKey)
-
-        return GeneratedSharedKey(
-            generatedEcdhKey: compressedKey,
-            sharedKey: derivedAesKey
-        )
-    }
-
-    private func deriveSharedSecret(ecdh: P256.KeyAgreement.PrivateKey, publicKey: String, ephemeralPublicKey: P256.KeyAgreement.PublicKey) throws -> Data {
+    func deriveSharedSecret(uncompressedAppKey: String, curve: Curve) throws -> GeneratedSharedKey {
         // Convert the public key from base64 string to Data
-        guard let publicKeyData = Data(base64Encoded: publicKey) else {
+        guard let appKeyData = Data(base64Encoded: uncompressedAppKey) else {
             throw CryptoError.invalidPublicKey
         }
 
-        // Import the public key as a CryptoKey object
-        let importedPublicKey = try P256.KeyAgreement.PublicKey(x963Representation: publicKeyData)
+        let ephemeralPublicKey: Data
+        let sharedSecret: SharedSecret
+        switch curve {
+        case .p256:
+            let privateKey = P256.KeyAgreement.PrivateKey()
+            ephemeralPublicKey = privateKey.publicKey.x963Representation
+            sharedSecret = try privateKey.sharedSecretFromKeyAgreement(with: P256.KeyAgreement.PublicKey(x963Representation: appKeyData))
+        case .p384:
+            let privateKey = P384.KeyAgreement.PrivateKey()
+            ephemeralPublicKey = privateKey.publicKey.x963Representation
+            sharedSecret = try privateKey.sharedSecretFromKeyAgreement(with: P384.KeyAgreement.PublicKey(x963Representation: appKeyData))
+        }
 
-        // Perform the key agreement to derive the shared secret
-        let sharedSecret = try ecdh.sharedSecretFromKeyAgreement(with: importedPublicKey)
+        return GeneratedSharedKey(
+            generatedEcdhKey: ecPointCompress(ecdhRawPublicKey: ephemeralPublicKey),
+            sharedKey: try deriveAesKey(sharedSecret: sharedSecret, ephemeralPublicKey: ephemeralPublicKey, curve: curve)
+        )
+    }
 
-        // Export the ephemeral public key and the secret key as Data
-        let exportableEphemeralPublicKey = encodePublicKey(decompressedKeyData: ephemeralPublicKey.x963Representation)!
-
+    private func deriveAesKey(sharedSecret: SharedSecret, ephemeralPublicKey: Data, curve: Curve) throws -> Data {
+        // Export the ephemeral public key with the explicit curve parameters, and the secret key, as Data
+        guard let exportableEphemeralPublicKey = encodePublicKey(decompressedKeyData: ephemeralPublicKey, curve: curve) else {
+            throw CryptoError.invalidPublicKey
+        }
 
         let exportableSecret = sharedSecret.withUnsafeBytes { secretPtr in
             Data(secretPtr)
@@ -44,9 +45,9 @@ internal struct CryptoSharedSecretDeriver: SharedSecretDeriver {
         concatSecret.append(exportableEphemeralPublicKey)
 
         // Hash the concatenated secret using SHA-256
+        // TODO(P-384): The KDF uses SHA-256 for every curve. It must match the backend's KDF for P-384.
         let hashDigest = SHA256.hash(data: concatSecret)
 
         return Data(hashDigest)
     }
-
 }

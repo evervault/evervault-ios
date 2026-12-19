@@ -31,7 +31,8 @@ final class BasicTest: XCTestCase {
 
         let encryptedImage = try await Evervault.shared.encrypt(imageData)
         XCTAssertNotNil(encryptedImage)
-        XCTAssertEqual((encryptedImage as! Data).count, 22197)
+        // The default curve is P-384. Its ephemeral key is 49 bytes, and a P-256 key is 33 bytes.
+        XCTAssertEqual((encryptedImage as! Data).count, 22213)
     }
 
 }

@@ -58,7 +58,7 @@ internal struct CryptoDataCipher: DataCipher {
             break
         }
 
-        let versionNumber = 1
+        let versionNumber = config.curve.aadVersionNumber
 
         let configByteSize = 1
         let totalSize = configByteSize + ecdhPublicKey.count + ecdhTeamKey.count
