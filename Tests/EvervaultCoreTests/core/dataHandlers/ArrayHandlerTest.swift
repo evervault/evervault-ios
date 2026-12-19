@@ -30,40 +30,40 @@ final class ArrayHandlerTest: XCTestCase {
     }
 
     func testEncryptEmptyStringArray() throws {
-        given(contextMock.encrypt(data: any())).will { $0 }
-        XCTAssertEqual(try handler.encrypt(data: [String](), context: contextMock) as? [String], [String]())
-        verify(contextMock.encrypt(data: any())).wasNeverCalled()
+        given(contextMock.encrypt(data: any(), role: any())).will { data, _ in data }
+        XCTAssertEqual(try handler.encrypt(data: [String](), role: nil, context: contextMock) as? [String], [String]())
+        verify(contextMock.encrypt(data: any(), role: any())).wasNeverCalled()
     }
 
     func testEncryptStringArray() throws {
-        given(contextMock.encrypt(data: any())).will { $0 }
-        XCTAssertEqual(try handler.encrypt(data: ["a", "b"], context: contextMock) as? [String], ["a", "b"])
-        verify(contextMock.encrypt(data: any())).wasCalled(2)
+        given(contextMock.encrypt(data: any(), role: any())).will { data, _ in data }
+        XCTAssertEqual(try handler.encrypt(data: ["a", "b"], role: nil, context: contextMock) as? [String], ["a", "b"])
+        verify(contextMock.encrypt(data: any(), role: any())).wasCalled(2)
     }
 
     func testEncryptNumbersArray() throws {
-        given(contextMock.encrypt(data: any())).will { $0 }
-        XCTAssertEqual(try handler.encrypt(data: [1, 2], context: contextMock) as? [Int], [1, 2])
-        verify(contextMock.encrypt(data: any())).wasCalled(2)
+        given(contextMock.encrypt(data: any(), role: any())).will { data, _ in data }
+        XCTAssertEqual(try handler.encrypt(data: [1, 2], role: nil, context: contextMock) as? [Int], [1, 2])
+        verify(contextMock.encrypt(data: any(), role: any())).wasCalled(2)
     }
 
     func testEncryptMixedArray() throws {
-        given(contextMock.encrypt(data: any())).will { $0 }
-        let result = try handler.encrypt(data: ["a", 2] as [Any], context: contextMock) as? [Any]
+        given(contextMock.encrypt(data: any(), role: any())).will { data, _ in data }
+        let result = try handler.encrypt(data: ["a", 2] as [Any], role: nil, context: contextMock) as? [Any]
         XCTAssertNotNil(result)
         XCTAssertEqual(result!.count, 2)
         XCTAssertEqual(result![0] as? String, "a")
         XCTAssertEqual(result![1] as? Int, 2)
-        verify(contextMock.encrypt(data: any())).wasCalled(2)
+        verify(contextMock.encrypt(data: any(), role: any())).wasCalled(2)
     }
 
     func testEncryptMixedMultidimensionalArray() throws {
-        given(contextMock.encrypt(data: any())).will { $0 }
-        let result = try handler.encrypt(data: [["a", "b"], 2] as [Any], context: contextMock) as? [Any]
+        given(contextMock.encrypt(data: any(), role: any())).will { data, _ in data }
+        let result = try handler.encrypt(data: [["a", "b"], 2] as [Any], role: nil, context: contextMock) as? [Any]
         XCTAssertNotNil(result)
         XCTAssertEqual(result!.count, 2)
         XCTAssertEqual(result![0] as? [String], ["a", "b"])
         XCTAssertEqual(result![1] as? Int, 2)
-        verify(contextMock.encrypt(data: any())).wasCalled(2)
+        verify(contextMock.encrypt(data: any(), role: any())).wasCalled(2)
     }
 }

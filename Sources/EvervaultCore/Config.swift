@@ -34,6 +34,12 @@ public struct ConfigUrls {
     /// The URL for the custom keys endpoint. Default is the Evervault keys URL.
     public var keysUrl: String = KEYS_URL
     public var apiUrl: String = API_URL
+
+    /// Creates custom URLs. A URL that is not given uses the Evervault default.
+    public init(keysUrl: String? = nil, apiUrl: String? = nil) {
+        self.keysUrl = keysUrl ?? KEYS_URL
+        self.apiUrl = apiUrl ?? API_URL
+    }
 }
 
 internal struct EncryptionConfig {

@@ -28,10 +28,10 @@ final class StringHandlerTest: XCTestCase {
     }
 
     func testEncrypt() throws {
-        given(encryptionServiceMock.encryptString(string: any(), dataType: any())).willReturn("encrypted")
-        XCTAssertEqual(try handler.encrypt(data: "String value", context: contextMock) as? String, "encrypted")
-        verify(encryptionServiceMock.encryptString(string: "String value", dataType: .string)).wasCalled()
-        verify(contextMock.encrypt(data: any())).wasNeverCalled()
+        given(encryptionServiceMock.encryptString(string: any(), role: any(), dataType: any())).willReturn("encrypted")
+        XCTAssertEqual(try handler.encrypt(data: "String value", role: nil, context: contextMock) as? String, "encrypted")
+        verify(encryptionServiceMock.encryptString(string: "String value", role: any(), dataType: .string)).wasCalled()
+        verify(contextMock.encrypt(data: any(), role: any())).wasNeverCalled()
     }
 
 }

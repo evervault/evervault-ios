@@ -47,9 +47,10 @@ final class PaymentCardValidationTests: XCTestCase {
         XCTAssert(!validCardNumber.isValid)
     }
         
-    func testEnableCVCAndExpiryIsNotValidWithoutCardNumber() {
+    // The card number field is optional, so a valid CVC and expiry are enough when it is turned off.
+    func testEnableCVCAndExpiryIsValidWithoutCardNumber() {
         let validCardNumber = PaymentCardData(number: validCardNumber, cvc: validCVC, expiry: validExpiry, fields: EnabledFields(isCardNumberEnabled: false, isExpiryEnabled: true, isCVCEnabled: true))
         
-        XCTAssert(!validCardNumber.isValid)
+        XCTAssert(validCardNumber.isValid)
     }
 }

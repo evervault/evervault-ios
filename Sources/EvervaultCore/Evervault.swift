@@ -252,4 +252,11 @@ public struct CustomConfig {
 
     /// A public key to be used for encryption.
     public var publicKey: String?
+
+    /// Creates a custom configuration. A parameter that is not given uses the SDK's default.
+    public init(isDebugMode: Bool? = nil, urls: ConfigUrls? = nil, publicKey: String? = nil) {
+        self.isDebugMode = isDebugMode
+        self.urls = urls
+        self.publicKey = publicKey
+    }
 }

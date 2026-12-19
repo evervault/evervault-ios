@@ -64,6 +64,10 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "EvervaultCorePublicAPITests",
+            dependencies: ["EvervaultCore"]
+        ),
+        .testTarget(
             name: "EvervaultInputsTests",
             dependencies: [
                 "EvervaultCore",

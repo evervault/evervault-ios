@@ -17,7 +17,7 @@ final class DataHandlersTest: XCTestCase {
     }
 
     func testEncryptComplex() throws {
-        given(encryptionServiceMock.encryptString(string: any(), dataType: any())).will { string, type in
+        given(encryptionServiceMock.encryptString(string: any(), role: any(), dataType: any())).will { string, _, type in
             "_\(type):\(string)_"
         }
 
@@ -28,7 +28,7 @@ final class DataHandlersTest: XCTestCase {
                 "c": 1.4
             ] as [String : Any],
             true: false
-        ] as [AnyHashable : Any])
+        ] as [AnyHashable : Any], role: nil)
 
         XCTAssertTrue(result is [AnyHashable: Any])
         let dictionaryResult = result as! [AnyHashable: Any]
@@ -43,6 +43,6 @@ final class DataHandlersTest: XCTestCase {
 
         XCTAssertEqual(dictionaryResult[true] as! String, "_boolean:false_")
 
-        verify(encryptionServiceMock.encryptString(string: any(), dataType: any())).wasCalled(5)
+        verify(encryptionServiceMock.encryptString(string: any(), role: any(), dataType: any())).wasCalled(5)
     }
 }

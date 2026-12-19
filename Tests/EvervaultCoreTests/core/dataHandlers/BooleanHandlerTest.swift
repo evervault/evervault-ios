@@ -28,17 +28,17 @@ final class BooleanHandlerTest: XCTestCase {
     }
 
     func testEncryptTrue() throws {
-        given(encryptionServiceMock.encryptString(string: any(), dataType: any())).willReturn("encrypted")
-        XCTAssertEqual(try handler.encrypt(data: true, context: contextMock) as? String, "encrypted")
-        verify(encryptionServiceMock.encryptString(string: "true", dataType: .boolean)).wasCalled()
-        verify(contextMock.encrypt(data: any())).wasNeverCalled()
+        given(encryptionServiceMock.encryptString(string: any(), role: any(), dataType: any())).willReturn("encrypted")
+        XCTAssertEqual(try handler.encrypt(data: true, role: nil, context: contextMock) as? String, "encrypted")
+        verify(encryptionServiceMock.encryptString(string: "true", role: any(), dataType: .boolean)).wasCalled()
+        verify(contextMock.encrypt(data: any(), role: any())).wasNeverCalled()
     }
 
     func testEncryptFalse() throws {
-        given(encryptionServiceMock.encryptString(string: any(), dataType: any())).willReturn("encrypted")
-        XCTAssertEqual(try handler.encrypt(data: false, context: contextMock) as? String, "encrypted")
-        verify(encryptionServiceMock.encryptString(string: "false", dataType: .boolean)).wasCalled()
-        verify(contextMock.encrypt(data: any())).wasNeverCalled()
+        given(encryptionServiceMock.encryptString(string: any(), role: any(), dataType: any())).willReturn("encrypted")
+        XCTAssertEqual(try handler.encrypt(data: false, role: nil, context: contextMock) as? String, "encrypted")
+        verify(encryptionServiceMock.encryptString(string: "false", role: any(), dataType: .boolean)).wasCalled()
+        verify(contextMock.encrypt(data: any(), role: any())).wasNeverCalled()
     }
 
 }
