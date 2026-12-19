@@ -5,6 +5,7 @@ struct R1StdEncryptionFormatter: EncryptionFormatter {
     let evVersion: String
     let publicKey: Data
     let isDebug: Bool
+    var fileVersionNumber: UInt8 = 0x03
 
     func formatEncryptedData(dataType: DataType, keyIv: Data, encryptedData: String) -> String {
         return "ev:\(isDebug ? "debug:" : "")\(evVersion)\(dataType != .string ? ":\(dataType.rawValue)" : ""):\(keyIv.base64EncodedString().paddingRemoved):\(publicKey.base64EncodedString().paddingRemoved):\(encryptedData.paddingRemoved):$"
@@ -12,9 +13,11 @@ struct R1StdEncryptionFormatter: EncryptionFormatter {
 
     func formatFile(keyIv: Data, encryptedData: Data) -> Data {
         let evEncryptedFileIdentifier: [UInt8] = [0x25, 0x45, 0x56, 0x45, 0x4e, 0x43]
-        let versionNumber: [UInt8] = [0x03]
-        let offsetToData: [UInt8] = [0x37, 0x00]
+        let versionNumber: [UInt8] = [fileVersionNumber]
         let flags: [UInt8] = [0x00]
+        // Little-endian. It is 55 for a P-256 key (33 bytes) and 71 for a P-384 key (49 bytes).
+        let dataOffset = evEncryptedFileIdentifier.count + versionNumber.count + 2 + publicKey.count + keyIv.count + flags.count
+        let offsetToData: [UInt8] = [UInt8(dataOffset & 0xFF), UInt8(dataOffset >> 8)]
 
         var fileContents = Data()
         fileContents.append(contentsOf: evEncryptedFileIdentifier)

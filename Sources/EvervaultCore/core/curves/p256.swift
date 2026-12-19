@@ -1,6 +1,7 @@
 import Foundation
 
-internal struct P256Constants {
+/// The explicit parameters of a curve, in hex. The KDF puts them in the DER encoding of the ephemeral public key.
+internal struct CurveConstants {
     let p: String
     let a: String
     let b: String
@@ -10,7 +11,7 @@ internal struct P256Constants {
     let h: String
 }
 
-internal let curveConstants = P256Constants(
+internal let p256CurveConstants = CurveConstants(
     p: "FF FF FF FF 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF",
     a: "FF FF FF FF 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FC",
     b: "5A C6 35 D8 AA 3A 93 E7 B3 EB BD 55 76 98 86 BC 65 1D 06 B0 CC 53 B0 F6 3B CE 3C 3E 27 D2 60 4B",
@@ -20,7 +21,6 @@ internal let curveConstants = P256Constants(
     h: "01"
 )
 
-func encodePublicKey(decompressedKeyData: Data) -> Data? {
-
-    return createCurve(curveValues: curveConstants)(decompressedKeyData)
+func encodePublicKey(decompressedKeyData: Data, curve: Curve) -> Data? {
+    return createCurve(curveValues: curve.constants)(decompressedKeyData)
 }

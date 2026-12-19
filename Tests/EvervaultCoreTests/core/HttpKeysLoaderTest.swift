@@ -13,6 +13,10 @@ final class HttpKeysLoaderTest: XCTestCase {
         )
         let cageKey = try await http.loadKeys()
 
-        XCTAssertEqual(cageKey, CageKey(publicKey: cageKey.ecdhP256KeyUncompressed, isDebugMode: cageKey.isDebugMode))
+        let p256Key = try CageKey(publicKey: XCTUnwrap(cageKey.ecdhP256KeyUncompressed), isDebugMode: cageKey.isDebugMode)
+        XCTAssertEqual(cageKey.ecdhP256Key, p256Key.ecdhP256Key)
+
+        let p384Key = try CageKey(publicKey: XCTUnwrap(cageKey.ecdhP384KeyUncompressed), isDebugMode: cageKey.isDebugMode)
+        XCTAssertEqual(cageKey.ecdhP384Key, p384Key.ecdhP384Key)
     }
 }

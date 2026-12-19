@@ -1,6 +1,6 @@
 import Foundation
 
-internal func createCurve(curveValues: P256Constants) -> (_ decompressedKey: Data) -> Data? {
+internal func createCurve(curveValues: CurveConstants) -> (_ decompressedKey: Data) -> Data? {
     let asn1Encoder = buildEncoder(curveValues: curveValues)
 
     return { decompressedKeyData in

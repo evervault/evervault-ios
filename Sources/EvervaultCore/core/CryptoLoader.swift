@@ -49,15 +49,18 @@ internal actor CryptoLoader {
     private func fetchKeys() async throws -> Crypto {
         let cageKey: CageKey
         if let publicKey = config.encryption.publicKey {
-            cageKey = CageKey(publicKey: publicKey)
+            cageKey = try CageKey(publicKey: publicKey)
         } else if isInDebugMode == true {
             cageKey = config.debugKey
         } else {
             cageKey = try await http.loadKeys()
         }
 
-        let generated = try sharedSecretDeriver.deriveSharedSecret(cageKey: cageKey)
-        let teamKeyPublic = Data(base64Encoded: cageKey.ecdhP256Key)!
+        let curve = config.encryption.curve
+        guard let appKey = cageKey.keys(for: curve), let teamKeyPublic = Data(base64Encoded: appKey.compressed) else {
+            throw CryptoError.missingCurveKey(curve: curve)
+        }
+        let generated = try sharedSecretDeriver.deriveSharedSecret(uncompressedAppKey: appKey.uncompressed, curve: curve)
 
         let sharedKey = generated.sharedKey
         let generatedEcdhKey = generated.generatedEcdhKey
@@ -66,9 +69,10 @@ internal actor CryptoLoader {
 
         return Crypto(
             encryptionFormatter: R1StdEncryptionFormatter(
-                evVersion: config.encryption.evVersion,
+                evVersion: curve.evVersion,
                 publicKey: generatedEcdhKey,
-                isDebug: isDebugMode
+                isDebug: isDebugMode,
+                fileVersionNumber: curve.fileVersionNumber
             ),
             dataCipher: dataCipherFactory.createCipher(
                 ecdhTeamKey: teamKeyPublic,
@@ -94,4 +98,16 @@ enum CryptoError: Error {
     case exceededMaxFileSizeError(maxFileSizeInMB: Int)
     case encryptionFailed
     case dataRolesNotSupportedForFiles
+    case missingCurveKey(curve: Curve)
+}
+
+extension CryptoError: LocalizedError {
+    var errorDescription: String? {
+        switch self {
+        case .missingCurveKey(let curve):
+            return "The app's keys do not include a \(curve.rawValue) key. To encrypt with another curve, set `curve` in CustomConfig."
+        default:
+            return nil
+        }
+    }
 }

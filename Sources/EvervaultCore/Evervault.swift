@@ -84,7 +84,8 @@ public class Evervault {
             teamId: teamId,
             appId: appId,
             configUrls: customConfig?.urls ?? ConfigUrls(),
-            publicKey: customConfig?.publicKey
+            publicKey: customConfig?.publicKey,
+            curve: customConfig?.curve ?? .defaultCurve
         )
         self.client = Client(
             config: config,
@@ -250,6 +251,9 @@ public struct CustomConfig {
     /// URLs for custom configuration options.
     public var urls: ConfigUrls?
 
-    /// A public key to be used for encryption.
+    /// A public key to be used for encryption. It must be a key on ``curve``.
     public var publicKey: String?
+
+    /// The elliptic curve to encrypt with. Default is ``Curve/p384``. The app's keys must include a key on this curve.
+    public var curve: Curve = .defaultCurve
 }
